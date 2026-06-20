@@ -1,0 +1,85 @@
+meta:
+  profile: default
+  theme: tech-blue
+  source: generated
+  layout: vertical
+  routing: orthogonal
+  canvas: 900x700
+  title: "钓鱼计划流程图"
+  description: "2026-06-21 今天去钓鱼；2026-06-22 明天 9 点根据是否有事决定钓鱼或开车。"
+
+nodes:
+  - id: start
+    label: "开始"
+    type: terminal
+    bounds: { x: 360, y: 40, width: 160, height: 56 }
+
+  - id: today
+    label: "今天\n2026-06-21"
+    type: process
+    bounds: { x: 360, y: 128, width: 160, height: 64 }
+
+  - id: fish_today
+    label: "去钓鱼"
+    type: service
+    bounds: { x: 360, y: 224, width: 160, height: 64 }
+    style:
+      fillColor: "#DBEAFE"
+      strokeColor: "#2563EB"
+
+  - id: tomorrow
+    label: "明天 9 点\n2026-06-22"
+    type: process
+    bounds: { x: 360, y: 336, width: 160, height: 72 }
+
+  - id: busy_check
+    label: "有事情吗？"
+    type: decision
+    bounds: { x: 360, y: 456, width: 160, height: 96 }
+
+  - id: fish_tomorrow
+    label: "没事\n去钓鱼"
+    type: service
+    bounds: { x: 176, y: 632, width: 160, height: 72 }
+    style:
+      fillColor: "#DCFCE7"
+      strokeColor: "#16A34A"
+
+  - id: drive_tomorrow
+    label: "有事\n去开车"
+    type: service
+    bounds: { x: 544, y: 632, width: 160, height: 72 }
+    style:
+      fillColor: "#FEF3C7"
+      strokeColor: "#D97706"
+
+edges:
+  - from: start
+    to: today
+    type: primary
+
+  - from: today
+    to: fish_today
+    type: primary
+
+  - from: fish_today
+    to: tomorrow
+    type: primary
+
+  - from: tomorrow
+    to: busy_check
+    type: primary
+
+  - from: busy_check
+    to: fish_tomorrow
+    type: primary
+    label: "没事"
+    labelPosition: center
+    labelOffset: { x: -16, y: -16 }
+
+  - from: busy_check
+    to: drive_tomorrow
+    type: primary
+    label: "有事情"
+    labelPosition: center
+    labelOffset: { x: 16, y: -16 }

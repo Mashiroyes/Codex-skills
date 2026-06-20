@@ -1,0 +1,20 @@
+{
+  "skill_name": "epub-editor",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "帮我把 D:\\\\Books\\\\novel.epub 的正文字体改成思源宋体，行距调舒服一点，重新打包成一个新 epub，不要覆盖原文件。",
+      "expected_output": "The agent should back up or preserve the original EPUB, unpack it, inspect OPF/CSS/XHTML structure, apply CSS font and line-height changes, repackage with EPUB ZIP rules, and report the output path and checks."
+    },
+    {
+      "id": 2,
+      "prompt": "这个 epub 里面段落缩进和段距很乱，帮我统一一下 CSS。注意不要把标题、列表和引用也强行首行缩进。",
+      "expected_output": "The agent should prefer CSS overrides, add paragraph rules plus exceptions for headings, lists, blockquotes, tables, poetry-like classes, then repackage and summarize changed files."
+    },
+    {
+      "id": 3,
+      "prompt": "检查这个电子书为什么在阅读器里字体不生效，可能是 epub 里的 @font-face 或 opf 写错了。",
+      "expected_output": "The agent should inspect CSS @font-face declarations, relative font paths, OPF manifest entries, font media types, and reader override caveats, then propose or apply minimal fixes."
+    }
+  ]
+}

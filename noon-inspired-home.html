@@ -1,0 +1,1198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Souqly - Middle East Marketplace Prototype</title>
+  <style>
+    :root {
+      --yellow: #f9cf00;
+      --yellow-dark: #e0b900;
+      --ink: #171717;
+      --muted: #636363;
+      --line: #dedede;
+      --soft: #f6f6f6;
+      --blue: #246bfe;
+      --green: #0f9f6e;
+      --rose: #e14362;
+      --card: #ffffff;
+      --shadow: 0 10px 30px rgba(17, 17, 17, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f3f4f6;
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      letter-spacing: 0;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .utility {
+      background: #fff6bc;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      font-size: 13px;
+    }
+
+    .utility-inner,
+    .header-inner,
+    .nav-inner,
+    .page {
+      width: min(1240px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .utility-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 8px 0;
+      color: #3a3300;
+    }
+
+    .utility-links {
+      display: flex;
+      gap: 18px;
+      white-space: nowrap;
+    }
+
+    .main-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--yellow);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.08);
+    }
+
+    .header-inner {
+      display: grid;
+      grid-template-columns: 158px 180px minmax(280px, 1fr) 286px;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background: #111;
+      color: var(--yellow);
+      font-weight: 900;
+      font-size: 22px;
+    }
+
+    .brand-name {
+      font-size: 27px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .location {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      font-size: 12px;
+      color: #383000;
+    }
+
+    .location strong {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: #111;
+      font-size: 14px;
+    }
+
+    .search {
+      position: relative;
+    }
+
+    .search input {
+      width: 100%;
+      height: 46px;
+      border: 0;
+      border-radius: 4px;
+      padding: 0 52px 0 18px;
+      background: #fff;
+      color: #111;
+      outline: 2px solid transparent;
+    }
+
+    .search input:focus {
+      outline-color: #111;
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 10px;
+      top: 7px;
+      width: 32px;
+      height: 32px;
+      border: 0;
+      border-radius: 4px;
+      background: #111;
+      color: #fff;
+    }
+
+    .header-actions {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.56);
+      color: #111;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .cart-action {
+      position: relative;
+      background: #111;
+      color: #fff;
+    }
+
+    .cart-count {
+      display: inline-grid;
+      place-items: center;
+      min-width: 22px;
+      height: 22px;
+      margin-left: 7px;
+      border-radius: 999px;
+      background: var(--yellow);
+      color: #111;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .category-nav {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 0;
+      scrollbar-width: thin;
+    }
+
+    .nav-button {
+      flex: 0 0 auto;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      background: transparent;
+      padding: 9px 12px;
+      color: #222;
+      font-weight: 700;
+    }
+
+    .nav-button.active,
+    .nav-button:hover {
+      border-color: #111;
+      background: #fff9d8;
+    }
+
+    .page {
+      padding: 18px 0 72px;
+    }
+
+    .deal-strip {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+      padding: 12px 16px;
+      border-radius: 6px;
+      background: #111;
+      color: #fff;
+    }
+
+    .deal-strip strong {
+      color: var(--yellow);
+    }
+
+    .timer {
+      display: flex;
+      gap: 6px;
+      font-weight: 900;
+    }
+
+    .timer span {
+      min-width: 38px;
+      padding: 6px 8px;
+      border-radius: 4px;
+      background: var(--yellow);
+      color: #111;
+      text-align: center;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr) 256px;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .panel,
+    .hero-card,
+    .quick-card,
+    .product-card,
+    .shortcut,
+    .footer {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+
+    .side-menu {
+      padding: 10px;
+    }
+
+    .side-menu h2,
+    .quick-rail h2,
+    .section-title h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .side-menu h2 {
+      padding: 8px 8px 10px;
+    }
+
+    .side-menu a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 8px;
+      border-radius: 4px;
+      color: #222;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .side-menu a:hover {
+      background: #f4f4f4;
+    }
+
+    .hero-card {
+      position: relative;
+      min-height: 318px;
+      overflow: hidden;
+      border: 0;
+      background:
+        linear-gradient(135deg, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.08)),
+        var(--slide-bg, linear-gradient(135deg, #2b2b2b, #606060));
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      align-content: center;
+      min-height: 318px;
+      max-width: 58%;
+      padding: 36px;
+    }
+
+    .eyebrow {
+      margin-bottom: 10px;
+      color: var(--yellow);
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .hero-content h1 {
+      margin: 0 0 10px;
+      font-size: clamp(32px, 4vw, 58px);
+      line-height: 0.96;
+    }
+
+    .hero-content p {
+      margin: 0 0 22px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 17px;
+      line-height: 1.45;
+    }
+
+    .hero-art {
+      position: absolute;
+      right: 34px;
+      bottom: 22px;
+      display: grid;
+      grid-template-columns: repeat(2, 92px);
+      gap: 12px;
+      transform: rotate(-5deg);
+    }
+
+    .product-visual {
+      display: grid;
+      place-items: center;
+      width: 92px;
+      height: 112px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      color: #111;
+      font-size: 40px;
+    }
+
+    .shop-now {
+      width: fit-content;
+      border: 0;
+      border-radius: 4px;
+      background: var(--yellow);
+      padding: 12px 18px;
+      color: #111;
+      font-weight: 900;
+    }
+
+    .dots {
+      position: absolute;
+      left: 36px;
+      bottom: 22px;
+      display: flex;
+      gap: 8px;
+      z-index: 2;
+    }
+
+    .dot {
+      width: 34px;
+      height: 6px;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.4);
+    }
+
+    .dot.active {
+      background: var(--yellow);
+    }
+
+    .quick-rail {
+      display: grid;
+      gap: 12px;
+    }
+
+    .quick-card {
+      min-height: 96px;
+      padding: 16px;
+      overflow: hidden;
+    }
+
+    .quick-card strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 18px;
+    }
+
+    .quick-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .quick-card.yellow {
+      background: #fff2a8;
+      border-color: #ebc600;
+    }
+
+    .quick-card.blue {
+      background: #e8f0ff;
+      border-color: #abc7ff;
+    }
+
+    .quick-card.green {
+      background: #e6f8ef;
+      border-color: #b4e4cb;
+    }
+
+    .shortcuts {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .shortcut {
+      min-width: 0;
+      padding: 14px 8px;
+      text-align: center;
+    }
+
+    .shortcut-icon {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 8px;
+      border-radius: 50%;
+      background: #f3f3f3;
+      font-size: 25px;
+    }
+
+    .shortcut span {
+      display: block;
+      overflow-wrap: anywhere;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .section {
+      margin-top: 18px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .view-all {
+      border: 1px solid #111;
+      border-radius: 4px;
+      background: #fff;
+      padding: 9px 12px;
+      font-weight: 900;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .product-card {
+      display: grid;
+      grid-template-rows: 152px 1fr auto;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .product-image {
+      position: relative;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 70% 25%, rgba(255, 255, 255, 0.75), transparent 28%),
+        linear-gradient(135deg, var(--tone-a), var(--tone-b));
+      font-size: 58px;
+    }
+
+    .badge {
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      max-width: calc(100% - 20px);
+      border-radius: 4px;
+      background: #111;
+      padding: 5px 7px;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .product-body {
+      padding: 12px;
+    }
+
+    .product-title {
+      min-height: 40px;
+      margin: 0 0 8px;
+      color: #222;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 10px;
+      color: #0d6b4d;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .price {
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .old-price {
+      color: #777;
+      font-size: 12px;
+      text-decoration: line-through;
+    }
+
+    .delivery {
+      margin-top: 8px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 42px;
+      gap: 8px;
+      padding: 0 12px 12px;
+    }
+
+    .add-cart {
+      border: 0;
+      border-radius: 4px;
+      background: var(--yellow);
+      padding: 10px 8px;
+      font-weight: 900;
+      color: #111;
+    }
+
+    .wish {
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: #fff;
+      font-weight: 900;
+    }
+
+    .empty-state {
+      display: none;
+      margin: 18px 0;
+      padding: 24px;
+      border: 1px dashed #aaa;
+      border-radius: 6px;
+      background: #fff;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .footer {
+      margin-top: 28px;
+      padding: 22px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .footer h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+
+    .footer p,
+    .footer a {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+      text-decoration: none;
+    }
+
+    .footer a {
+      display: block;
+      margin: 5px 0;
+    }
+
+    .mobile-bottom-nav {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 12;
+      display: none;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .mobile-bottom-nav button {
+      border: 0;
+      background: #fff;
+      padding: 9px 4px;
+      color: #111;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    @media (max-width: 1040px) {
+      .header-inner {
+        grid-template-columns: 150px minmax(0, 1fr) 216px;
+      }
+
+      .location {
+        display: none;
+      }
+
+      .hero-grid {
+        grid-template-columns: 190px minmax(0, 1fr);
+      }
+
+      .quick-rail {
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .shortcuts {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .utility {
+        display: none;
+      }
+
+      .utility-inner,
+      .header-inner,
+      .nav-inner,
+      .page {
+        width: min(100% - 20px, 1240px);
+      }
+
+      .header-inner {
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+        padding: 10px 0;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        font-size: 18px;
+      }
+
+      .brand-name {
+        font-size: 23px;
+      }
+
+      .search {
+        grid-column: 1 / -1;
+        order: 3;
+      }
+
+      .search input {
+        height: 42px;
+      }
+
+      .header-actions .action:not(.cart-action) {
+        display: none;
+      }
+
+      .category-nav {
+        position: sticky;
+        top: 98px;
+        z-index: 9;
+      }
+
+      .deal-strip {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .side-menu {
+        display: none;
+      }
+
+      .hero-card,
+      .hero-content {
+        min-height: 330px;
+      }
+
+      .hero-content {
+        max-width: none;
+        padding: 24px;
+        align-content: start;
+      }
+
+      .hero-content h1 {
+        font-size: 38px;
+      }
+
+      .hero-art {
+        right: 22px;
+        bottom: 42px;
+        grid-template-columns: repeat(2, 74px);
+      }
+
+      .product-visual {
+        width: 74px;
+        height: 90px;
+        font-size: 32px;
+      }
+
+      .quick-rail {
+        grid-template-columns: 1fr;
+      }
+
+      .shortcuts {
+        display: flex;
+        overflow-x: auto;
+      }
+
+      .shortcut {
+        flex: 0 0 104px;
+      }
+
+      .section-title {
+        align-items: flex-start;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .product-card {
+        grid-template-rows: 128px 1fr auto;
+      }
+
+      .product-image {
+        font-size: 48px;
+      }
+
+      .card-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .wish {
+        display: none;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mobile-bottom-nav {
+        display: grid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="utility">
+    <div class="utility-inner">
+      <div>Free delivery over AED 99 · Same-day delivery in Dubai, Abu Dhabi, and Sharjah</div>
+      <div class="utility-links">
+        <span>العربية</span>
+        <span>Help</span>
+        <span>Download app</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="main-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="Souqly home">
+        <span class="brand-mark">s</span>
+        <span class="brand-name">souqly</span>
+      </a>
+      <div class="location" aria-label="Delivery location">
+        <span>Deliver to</span>
+        <strong>Dubai Marina, Dubai</strong>
+      </div>
+      <form class="search" id="searchForm">
+        <label for="searchInput" class="sr-only">Search products</label>
+        <input id="searchInput" type="search" placeholder="What are you looking for?" autocomplete="off">
+        <button class="search-icon" type="submit" aria-label="Search">⌕</button>
+      </form>
+      <div class="header-actions">
+        <button class="action" type="button">Sign in</button>
+        <button class="action" type="button">♡ Wishlist</button>
+        <button class="action cart-action" type="button">Cart <span class="cart-count" id="cartCount">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="category-nav" aria-label="Product categories">
+    <div class="nav-inner" id="categoryNav"></div>
+  </nav>
+
+  <main class="page">
+    <section class="deal-strip" aria-label="Daily deal countdown">
+      <div><strong>Daily drop</strong> ends soon. Extra 15% off selected electronics, beauty, and home deals.</div>
+      <div class="timer" aria-live="polite">
+        <span id="hours">00</span>
+        <span id="minutes">00</span>
+        <span id="seconds">00</span>
+      </div>
+    </section>
+
+    <section class="hero-grid" aria-label="Featured shopping promotions">
+      <aside class="panel side-menu">
+        <h2>Shop by category</h2>
+        <a href="#" data-menu-category="Electronics">Mobiles & electronics <span>›</span></a>
+        <a href="#" data-menu-category="Fashion">Fashion edit <span>›</span></a>
+        <a href="#" data-menu-category="Beauty">Beauty & fragrance <span>›</span></a>
+        <a href="#" data-menu-category="Home">Home & kitchen <span>›</span></a>
+        <a href="#" data-menu-category="Grocery">Grocery express <span>›</span></a>
+        <a href="#" data-menu-category="Sports">Sports & outdoors <span>›</span></a>
+        <a href="#" data-menu-category="Baby">Baby essentials <span>›</span></a>
+      </aside>
+
+      <section class="hero-card" id="heroCard">
+        <div class="hero-content">
+          <div class="eyebrow" id="heroEyebrow">Mega weekend</div>
+          <h1 id="heroTitle">Deals that land before sunset</h1>
+          <p id="heroCopy">Fast delivery on mobiles, headphones, home upgrades, and daily essentials across the UAE.</p>
+          <button class="shop-now" id="heroCta" type="button">Shop deals</button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="product-visual" id="heroIconA">📱</div>
+          <div class="product-visual" id="heroIconB">🎧</div>
+          <div class="product-visual" id="heroIconC">⌚</div>
+          <div class="product-visual" id="heroIconD">☕</div>
+        </div>
+        <div class="dots" id="heroDots" aria-label="Choose promotion"></div>
+      </section>
+
+      <aside class="quick-rail" aria-label="Quick offers">
+        <article class="quick-card yellow">
+          <strong>Pay in 4</strong>
+          <p>Split your cart into easy monthly payments on eligible items.</p>
+        </article>
+        <article class="quick-card blue">
+          <strong>Express now</strong>
+          <p>Thousands of daily essentials delivered in under 90 minutes.</p>
+        </article>
+        <article class="quick-card green">
+          <strong>Ramadan-ready home</strong>
+          <p>Serveware, pantry picks, and cozy majlis upgrades.</p>
+        </article>
+      </aside>
+    </section>
+
+    <section class="shortcuts" aria-label="Popular departments">
+      <article class="shortcut"><div class="shortcut-icon">📱</div><span>Mobiles</span></article>
+      <article class="shortcut"><div class="shortcut-icon">💄</div><span>Beauty</span></article>
+      <article class="shortcut"><div class="shortcut-icon">👟</div><span>Sneakers</span></article>
+      <article class="shortcut"><div class="shortcut-icon">🛋</div><span>Home</span></article>
+      <article class="shortcut"><div class="shortcut-icon">🛒</div><span>Grocery</span></article>
+      <article class="shortcut"><div class="shortcut-icon">🎮</div><span>Gaming</span></article>
+      <article class="shortcut"><div class="shortcut-icon">🧸</div><span>Baby</span></article>
+      <article class="shortcut"><div class="shortcut-icon">⌚</div><span>Watches</span></article>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <div>
+          <h2 id="sectionHeading">Best deals for you</h2>
+          <p id="resultSummary">Fresh prices, fast delivery, and marketplace favorites.</p>
+        </div>
+        <button class="view-all" type="button">View all</button>
+      </div>
+      <div class="empty-state" id="emptyState">No products match that search. Try mobiles, coffee, beauty, shoes, or home.</div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-grid">
+        <div>
+          <h3>souqly marketplace</h3>
+          <p>An original ecommerce homepage prototype inspired by the browsing rhythm of Middle Eastern deal marketplaces. Built with local placeholder content and no copied brand assets.</p>
+        </div>
+        <div>
+          <h3>Shop</h3>
+          <a href="#">Daily deals</a>
+          <a href="#">Express delivery</a>
+          <a href="#">Gift cards</a>
+        </div>
+        <div>
+          <h3>Support</h3>
+          <a href="#">Returns</a>
+          <a href="#">Warranty</a>
+          <a href="#">Help center</a>
+        </div>
+        <div>
+          <h3>Payments</h3>
+          <p>AED pricing · Cards · Wallets · Pay later</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+    <button type="button">⌂<br>Home</button>
+    <button type="button">☷<br>Categories</button>
+    <button type="button">%<br>Deals</button>
+    <button type="button">🛒<br>Cart</button>
+  </nav>
+
+  <script>
+    const categories = ['All', 'Electronics', 'Fashion', 'Beauty', 'Home', 'Grocery', 'Baby', 'Sports'];
+
+    const slides = [
+      {
+        eyebrow: 'Mega weekend',
+        title: 'Deals that land before sunset',
+        copy: 'Fast delivery on mobiles, headphones, home upgrades, and daily essentials across the UAE.',
+        cta: 'Shop deals',
+        bg: 'linear-gradient(135deg, #232323 0%, #3c4656 45%, #f9cf00 100%)',
+        icons: ['📱', '🎧', '⌚', '☕']
+      },
+      {
+        eyebrow: 'Beauty week',
+        title: 'Fragrance, skincare, glow',
+        copy: 'Prestige-inspired picks, local favorites, and bundle savings for your routine.',
+        cta: 'Explore beauty',
+        bg: 'linear-gradient(135deg, #27151f 0%, #7f2948 50%, #ffd8e4 100%)',
+        icons: ['💄', '🧴', '🌸', '✨']
+      },
+      {
+        eyebrow: 'Home refresh',
+        title: 'Kitchen upgrades under AED 199',
+        copy: 'Cookware, coffee, storage, and dining pieces ready for busy family nights.',
+        cta: 'Upgrade home',
+        bg: 'linear-gradient(135deg, #193229 0%, #0f9f6e 55%, #fff2a8 100%)',
+        icons: ['☕', '🍳', '🛋', '🕯']
+      }
+    ];
+
+    const products = [
+      { title: 'Nova X9 5G smartphone 256GB', category: 'Electronics', price: 1299, old: 1699, rating: 4.6, badge: '24% off', delivery: 'Express today', icon: '📱', a: '#d9e7ff', b: '#6d8dff' },
+      { title: 'Pulse wireless noise-cancel headphones', category: 'Electronics', price: 229, old: 349, rating: 4.5, badge: 'Top rated', delivery: 'Tomorrow', icon: '🎧', a: '#eeeeee', b: '#202020' },
+      { title: 'AeroFit running sneakers sand edition', category: 'Fashion', price: 179, old: 269, rating: 4.4, badge: 'Deal', delivery: 'Free delivery', icon: '👟', a: '#fff1d6', b: '#d69d4d' },
+      { title: 'Oud amber eau de parfum 100ml', category: 'Beauty', price: 145, old: 220, rating: 4.7, badge: 'Bestseller', delivery: 'Express today', icon: '🌙', a: '#ffe1ef', b: '#b43b68' },
+      { title: 'Glow repair skincare routine set', category: 'Beauty', price: 119, old: 179, rating: 4.3, badge: 'Bundle', delivery: 'Tomorrow', icon: '🧴', a: '#f9e1ff', b: '#9d7bd6' },
+      { title: 'Majlis coffee table oak finish', category: 'Home', price: 399, old: 549, rating: 4.2, badge: 'Home pick', delivery: '2 days', icon: '🛋', a: '#f7eadb', b: '#9a6c45' },
+      { title: 'Barista capsule coffee maker', category: 'Home', price: 299, old: 449, rating: 4.6, badge: 'Flash', delivery: 'Express today', icon: '☕', a: '#f2f2f2', b: '#7b4b2a' },
+      { title: 'Family pantry essentials box', category: 'Grocery', price: 89, old: 119, rating: 4.1, badge: 'Save 25%', delivery: '90 min', icon: '🛒', a: '#e7ffe8', b: '#52b96d' },
+      { title: 'Organic dates premium 1kg', category: 'Grocery', price: 34, old: 49, rating: 4.8, badge: 'Local fave', delivery: '90 min', icon: '🌴', a: '#fff2ca', b: '#8b5c2c' },
+      { title: 'Baby comfort stroller compact fold', category: 'Baby', price: 699, old: 899, rating: 4.4, badge: 'New', delivery: 'Tomorrow', icon: '🧸', a: '#dff7ff', b: '#7bd3ef' },
+      { title: 'Smart fitness watch graphite', category: 'Sports', price: 219, old: 349, rating: 4.5, badge: 'Hot', delivery: 'Express today', icon: '⌚', a: '#e6ebef', b: '#1f2937' },
+      { title: 'Home training dumbbell set 20kg', category: 'Sports', price: 159, old: 229, rating: 4.2, badge: 'Strong buy', delivery: '2 days', icon: '🏋', a: '#eeeeee', b: '#787878' }
+    ];
+
+    const categoryNav = document.getElementById('categoryNav');
+    const productGrid = document.getElementById('productGrid');
+    const searchInput = document.getElementById('searchInput');
+    const searchForm = document.getElementById('searchForm');
+    const cartCount = document.getElementById('cartCount');
+    const sectionHeading = document.getElementById('sectionHeading');
+    const resultSummary = document.getElementById('resultSummary');
+    const emptyState = document.getElementById('emptyState');
+    const heroCard = document.getElementById('heroCard');
+    const heroDots = document.getElementById('heroDots');
+    let activeCategory = 'All';
+    let cart = 0;
+    let activeSlide = 0;
+
+    function money(value) {
+      return `AED ${value}`;
+    }
+
+    function renderCategories() {
+      categoryNav.innerHTML = categories.map(category => `
+        <button class="nav-button ${category === activeCategory ? 'active' : ''}" type="button" data-category="${category}">
+          ${category}
+        </button>
+      `).join('');
+    }
+
+    function productMatches(product) {
+      const query = searchInput.value.trim().toLowerCase();
+      const inCategory = activeCategory === 'All' || product.category === activeCategory;
+      const inSearch = !query || `${product.title} ${product.category}`.toLowerCase().includes(query);
+      return inCategory && inSearch;
+    }
+
+    function renderProducts() {
+      const visible = products.filter(productMatches);
+      productGrid.innerHTML = visible.map(product => `
+        <article class="product-card" data-title="${product.title}" data-category="${product.category}">
+          <div class="product-image" style="--tone-a:${product.a}; --tone-b:${product.b};">
+            <span class="badge">${product.badge}</span>
+            <span aria-hidden="true">${product.icon}</span>
+          </div>
+          <div class="product-body">
+            <p class="product-title">${product.title}</p>
+            <div class="rating">★ ${product.rating} <span>· ${product.category}</span></div>
+            <div class="price-row">
+              <span class="price">${money(product.price)}</span>
+              <span class="old-price">${money(product.old)}</span>
+            </div>
+            <div class="delivery">${product.delivery}</div>
+          </div>
+          <div class="card-actions">
+            <button class="add-cart" type="button" data-add="${product.title}">Add to cart</button>
+            <button class="wish" type="button" aria-label="Save ${product.title}">♡</button>
+          </div>
+        </article>
+      `).join('');
+
+      sectionHeading.textContent = activeCategory === 'All' ? 'Best deals for you' : `${activeCategory} deals`;
+      resultSummary.textContent = visible.length
+        ? `${visible.length} item${visible.length === 1 ? '' : 's'} showing. Search and categories update instantly.`
+        : 'No matching products right now.';
+      emptyState.style.display = visible.length ? 'none' : 'block';
+    }
+
+    function setCategory(category) {
+      activeCategory = category;
+      renderCategories();
+      renderProducts();
+    }
+
+    function updateHero(index) {
+      activeSlide = index;
+      const slide = slides[activeSlide];
+      heroCard.style.setProperty('--slide-bg', slide.bg);
+      document.getElementById('heroEyebrow').textContent = slide.eyebrow;
+      document.getElementById('heroTitle').textContent = slide.title;
+      document.getElementById('heroCopy').textContent = slide.copy;
+      document.getElementById('heroCta').textContent = slide.cta;
+      ['A', 'B', 'C', 'D'].forEach((slot, idx) => {
+        document.getElementById(`heroIcon${slot}`).textContent = slide.icons[idx];
+      });
+      renderDots();
+    }
+
+    function renderDots() {
+      heroDots.innerHTML = slides.map((_, index) => `
+        <button class="dot ${index === activeSlide ? 'active' : ''}" type="button" data-slide="${index}" aria-label="Promotion ${index + 1}"></button>
+      `).join('');
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      const end = new Date(now);
+      end.setHours(23, 59, 59, 999);
+      const diff = Math.max(0, end - now);
+      const hours = String(Math.floor(diff / 3600000)).padStart(2, '0');
+      const minutes = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      const seconds = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+      document.getElementById('hours').textContent = hours;
+      document.getElementById('minutes').textContent = minutes;
+      document.getElementById('seconds').textContent = seconds;
+    }
+
+    categoryNav.addEventListener('click', event => {
+      const button = event.target.closest('[data-category]');
+      if (button) setCategory(button.dataset.category);
+    });
+
+    document.querySelector('.side-menu').addEventListener('click', event => {
+      const link = event.target.closest('[data-menu-category]');
+      if (!link) return;
+      event.preventDefault();
+      setCategory(link.dataset.menuCategory);
+      document.querySelector('.section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    productGrid.addEventListener('click', event => {
+      const add = event.target.closest('[data-add]');
+      if (!add) return;
+      cart += 1;
+      cartCount.textContent = cart;
+      add.textContent = 'Added';
+      window.setTimeout(() => {
+        add.textContent = 'Add to cart';
+      }, 900);
+    });
+
+    heroDots.addEventListener('click', event => {
+      const dot = event.target.closest('[data-slide]');
+      if (dot) updateHero(Number(dot.dataset.slide));
+    });
+
+    document.getElementById('heroCta').addEventListener('click', () => {
+      document.querySelector('.section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    searchInput.addEventListener('input', renderProducts);
+    searchForm.addEventListener('submit', event => {
+      event.preventDefault();
+      renderProducts();
+    });
+
+    renderCategories();
+    renderProducts();
+    updateHero(0);
+    updateCountdown();
+    window.setInterval(updateCountdown, 1000);
+    window.setInterval(() => updateHero((activeSlide + 1) % slides.length), 5200);
+  </script>
+</body>
+</html>

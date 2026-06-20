@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "title": "钓鱼计划流程图",
+  "type": "flow-diagram",
+  "source": "generated",
+  "profile": "default",
+  "theme": "tech-blue",
+  "layout": "vertical",
+  "counts": {
+    "nodes": 7,
+    "edges": 6,
+    "modules": 0
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "label": "开始",
+      "type": "terminal"
+    },
+    {
+      "id": "today",
+      "label": "今天\n2026-06-21",
+      "type": "process"
+    },
+    {
+      "id": "fish_today",
+      "label": "去钓鱼",
+      "type": "service"
+    },
+    {
+      "id": "tomorrow",
+      "label": "明天 9 点\n2026-06-22",
+      "type": "process"
+    },
+    {
+      "id": "busy_check",
+      "label": "有事情吗？",
+      "type": "decision"
+    },
+    {
+      "id": "fish_tomorrow",
+      "label": "没事\n去钓鱼",
+      "type": "service"
+    },
+    {
+      "id": "drive_tomorrow",
+      "label": "有事\n去开车",
+      "type": "service"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-1",
+      "from": "start",
+      "to": "today",
+      "type": "primary"
+    },
+    {
+      "id": "edge-2",
+      "from": "today",
+      "to": "fish_today",
+      "type": "primary"
+    },
+    {
+      "id": "edge-3",
+      "from": "fish_today",
+      "to": "tomorrow",
+      "type": "primary"
+    },
+    {
+      "id": "edge-4",
+      "from": "tomorrow",
+      "to": "busy_check",
+      "type": "primary"
+    },
+    {
+      "id": "edge-5",
+      "from": "busy_check",
+      "to": "fish_tomorrow",
+      "type": "primary",
+      "label": "没事"
+    },
+    {
+      "id": "edge-6",
+      "from": "busy_check",
+      "to": "drive_tomorrow",
+      "type": "primary",
+      "label": "有事情"
+    }
+  ],
+  "modules": []
+}

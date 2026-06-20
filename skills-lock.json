@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "skills": {
+    "agent-reach": {
+      "source": "Panniantong/Agent-Reach",
+      "sourceType": "github",
+      "skillPath": "agent_reach/skill/SKILL.md",
+      "computedHash": "637fe7327b4d29b0e498ec611e6c9bdbc003010e4c03b5b4b8cec5c2412034ca"
+    },
+    "brainstorming": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "skillPath": "skills/brainstorming/SKILL.md",
+      "computedHash": "0c877c8521ec97a5d55fa682d33122b811aebddd4788b92ac008efe85cd305cd"
+    },
+    "drawio": {
+      "source": "bahayonghang/drawio-skills",
+      "sourceType": "github",
+      "skillPath": "skills/drawio/SKILL.md",
+      "computedHash": "627b65899f59b3f6caeb440ccd28fe0c69a7cc10d1d6411f83dd16cf01708fee"
+    },
+    "find-skills": {
+      "source": "vercel-labs/skills",
+      "sourceType": "github",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "computedHash": "9e1c8b3103f92fa8092568a44fe64858de7c5c9dc65ce4bea8f168080e889cfd"
+    },
+    "skill-creator": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "skillPath": "skills/skill-creator/SKILL.md",
+      "computedHash": "7e3c9cd74e9e2b4828527a857170e86310f2dab5ea8030a9043df2c7e6c88857"
+    },
+    "tutor": {
+      "source": "bevibing/tutor-skills",
+      "sourceType": "github",
+      "skillPath": "skills/tutor/SKILL.md",
+      "computedHash": "5641294ffc6812393e7220782946ccd8fd82b12a52facc662b76905d603c40c0"
+    },
+    "tutor-setup": {
+      "source": "bevibing/tutor-skills",
+      "sourceType": "github",
+      "skillPath": "skills/tutor-setup/SKILL.md",
+      "computedHash": "6c6f1f1a9ca713a68e27f71e0256214209f316fca7ba7774eada84c453ff6a72"
+    }
+  }
+}
